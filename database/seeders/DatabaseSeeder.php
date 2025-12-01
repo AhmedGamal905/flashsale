@@ -24,8 +24,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Product::factory()->create([
-            'name' => 'Flash Sale Product - GetPayIN',
-            'description' => 'Limited stock flash sale item',
+            'name' => 'Flash Sale Product1',
             'price' => 99.99,
             'stock' => 1000,
         ]);
