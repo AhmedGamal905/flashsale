@@ -22,18 +22,18 @@ final class OrderController extends Controller
     public function __invoke(StoreOrderRequest $request): JsonResponse
     {
         $order = DB::transaction(function () use ($request) {
-            
+
             $hold = Hold::where('id', $request->hold_id)
-            ->lockForUpdate()
-            ->firstOrFail();
-            
+                ->lockForUpdate()
+                ->firstOrFail();
+
             // Validate hold status
             if ($hold->status !== HoldStatus::PENDING) {
                 throw ValidationException::withMessages([
                     'hold_id' => ['Hold status must be pending.'],
                 ]);
             }
-            
+
             // Validate hold expiration
             if ($hold->expires_at <= now()) {
                 throw ValidationException::withMessages([

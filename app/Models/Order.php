@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\OrderStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 final class Order extends Model
 {
@@ -49,5 +50,13 @@ final class Order extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    /**
+     * Get the webhook attempts associated with the order.
+     */
+    public function webhookAttempts(): HasMany
+    {
+        return $this->hasMany(WebhookAttempt::class);
     }
 }

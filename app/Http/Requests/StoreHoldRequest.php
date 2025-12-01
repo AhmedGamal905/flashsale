@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Models\Product;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -17,7 +18,7 @@ final class StoreHoldRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'product_id' => ['required', Rule::exists('products', 'id')],
+            'product_id' => ['required', Rule::exists(Product::class, 'id')],
             'quantity' => ['required', 'integer', 'min:1'],
         ];
     }
