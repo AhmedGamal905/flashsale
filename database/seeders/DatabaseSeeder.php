@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -20,6 +21,13 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+        ]);
+
+        Product::factory()->create([
+            'name' => 'Flash Sale Product - GetPayIN',
+            'description' => 'Limited stock flash sale item',
+            'price' => 99.99,
+            'stock' => 1000,
         ]);
     }
 }
