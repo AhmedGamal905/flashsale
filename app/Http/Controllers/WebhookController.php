@@ -15,7 +15,7 @@ final class WebhookController extends Controller
      */
     public function handle(ProcessWebhookRequest $request): JsonResponse
     {
-        ProcessPaymentWebhookJob::dispatch($request->safe());
+        ProcessPaymentWebhookJob::dispatch($request->safe()->all());
 
         return response()->json([
             'message' => 'Webhook received and will be processed.',
